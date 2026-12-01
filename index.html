@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>GASOCLINIC — Urgencias</title>
+  <meta name="description" content="Interpretación rápida de gasometría arterial y venosa en urgencias (100% offline)." />
+  <meta name="theme-color" content="#0F2747" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GASOCLINIC" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --navy: #0F2747;
+      --blue: #1A4B8C;
+      --teal: #0D9488;
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --ok: #15803D;
+      --ok-bg: #F0FDF4;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --crit: #B91C1C;
+      --crit-bg: #FEF2F2;
+      --r: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(44,191,174,0.2);
+      border: 1.5px solid #2CBFAE;
+      color: #2CBFAE;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .top-btns { display: flex; gap: 6px; align-items: center; }
+    .btn-top {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-install {
+      background: #2CBFAE;
+      border-color: #2CBFAE;
+      color: #0F2747;
+      font-weight: 800;
+      display: none;
+    }
+    .btn-top:active { opacity: 0.8; }
+
+    main {
+      max-width: 720px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .seg-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .seg {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .alt-pills { display: flex; gap: 4px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      text-align: center;
+    }
+    .core-grid .field input {
+      font-size: 1.25rem;
+      padding: 12px 6px;
+      border-color: #CBD5E1;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13,148,136,0.14);
+    }
+
+    details.opt {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    details.opt summary {
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.opt summary::after { content: "＋"; font-size: 1rem; }
+    details.opt[open] summary::after { content: "－"; }
+
+    .btn-go {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+    .btn-go:active { transform: scale(0.99); }
+
+    #results { display: none; }
+
+    .dx-banner {
+      border-radius: var(--r);
+      padding: 16px;
+      margin-bottom: 12px;
+      color: #fff;
+      background: var(--navy);
+    }
+    .dx-banner.sev-crit { background: var(--crit); }
+    .dx-banner.sev-warn { background: #B45309; }
+    .dx-banner.sev-ok { background: var(--ok); }
+    .dx-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+    .dx-main {
+      font-size: 1.22rem;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      line-height: 1.25;
+    }
+    .dx-sub {
+      font-size: 0.86rem;
+      opacity: 0.94;
+      margin: 0;
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      border-left: 4px solid var(--crit);
+      background: var(--crit-bg);
+    }
+    .alert.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-bg);
+    }
+    .alert strong { display: block; color: var(--crit); margin-bottom: 2px; }
+    .alert.warn strong { color: var(--warn); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .kpi .k-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi .k-val { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin: 2px 0; }
+    .kpi .k-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .t-ok { background: var(--ok-bg); color: var(--ok); }
+    .t-warn { background: var(--warn-bg); color: var(--warn); }
+    .t-crit { background: var(--crit-bg); color: var(--crit); }
+    .t-info { background: #EFF6FF; color: var(--blue); }
+
+    .sec-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tx-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+    .tx-list li { margin-bottom: 6px; }
+    .dont {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--crit-bg);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--crit);
+      font-weight: 600;
+    }
+
+    details.extra {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    details.extra summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+    details.extra ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+      font-size: 0.86rem;
+    }
+    details.extra li { margin-bottom: 4px; }
+
+    .foot-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-sec {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-sec.teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+      z-index: 999;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-dot">+</div>
+    <span>GASOCLINIC</span>
+  </div>
+  <div class="top-btns">
+    <button class="btn-top btn-install" id="btnInstall" type="button">Instalar App</button>
+    <button class="btn-top" type="button" onclick="loadExample()">Ejemplo</button>
+    <button class="btn-top" type="button" onclick="resetAll()">Limpiar</button>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="seg-row">
+      <div class="seg" role="group">
+        <button type="button" id="btnArt" class="active" onclick="setSample('arterial')">Arterial</button>
+        <button type="button" id="btnVen" onclick="setSample('venosa')">Venosa</button>
+      </div>
+      <div class="alt-pills">
+        <button type="button" class="pill active" data-alt="0" onclick="setAlt(0)">0 m</button>
+        <button type="button" class="pill" data-alt="2570" onclick="setAlt(2570)">CBB 2570 m</button>
+        <button type="button" class="pill" data-alt="3640" onclick="setAlt(3640)">LPZ 3640 m</button>
+      </div>
+    </div>
+
+    <div class="core-grid">
+      <div class="field">
+        <label for="ph">pH</label>
+        <input id="ph" type="text" inputmode="decimal" placeholder="7.35–7.45" />
+      </div>
+      <div class="field">
+        <label for="pco2"><span id="lblCo2">PaCO₂</span></label>
+        <input id="pco2" type="text" inputmode="decimal" placeholder="35–45" />
+      </div>
+      <div class="field">
+        <label for="hco3">HCO₃⁻</label>
+        <input id="hco3" type="text" inputmode="decimal" placeholder="22–26" />
+      </div>
+    </div>
+
+    <details class="opt" id="optBox" open>
+      <summary>Electrolitos, Lactato y Oxigenación (opcional)</summary>
+      <div class="sub-grid">
+        <div class="field">
+          <label for="na">Na⁺</label>
+          <input id="na" type="text" inputmode="decimal" placeholder="140" />
+        </div>
+        <div class="field">
+          <label for="k">K⁺</label>
+          <input id="k" type="text" inputmode="decimal" placeholder="4.0" />
+        </div>
+        <div class="field">
+          <label for="cl">Cl⁻</label>
+          <input id="cl" type="text" inputmode="decimal" placeholder="104" />
+        </div>
+        <div class="field">
+          <label for="lac">Lactato</label>
+          <input id="lac" type="text" inputmode="decimal" placeholder="mmol/L" />
+        </div>
+        <div class="field">
+          <label for="alb">Albúmina</label>
+          <input id="alb" type="text" inputmode="decimal" placeholder="g/dL" />
+        </div>
+        <div class="field">
+          <label for="glu">Glucosa</label>
+          <input id="glu" type="text" inputmode="decimal" placeholder="mg/dL" />
+        </div>
+        <div class="field">
+          <label for="po2"><span id="lblO2">PaO₂</span></label>
+          <input id="po2" type="text" inputmode="decimal" placeholder="mmHg" />
+        </div>
+        <div class="field">
+          <label for="fio2">FiO₂ %</label>
+          <input id="fio2" type="text" inputmode="decimal" placeholder="21–100" />
+        </div>
+      </div>
+    </details>
+
+    <button type="button" class="btn-go" onclick="analyze()">INTERPRETAR AHORA</button>
+  </div>
+
+  <section id="results">
+    <div id="dxBanner" class="dx-banner">
+      <div class="dx-kicker" id="dxKicker">DIAGNÓSTICO GASOMÉTRICO</div>
+      <div class="dx-main" id="dxMain">—</div>
+      <p class="dx-sub" id="dxSub">—</p>
+    </div>
+
+    <div id="alertsBox"></div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <div class="sec-title">
+        <span>Conducta inmediata (Urgencias)</span>
+        <span style="color:var(--teal);font-size:0.74rem;">M.O.V. + ABCDE</span>
+      </div>
+      <div id="txBox"></div>
+    </div>
+
+    <details class="extra">
+      <summary>Diagnósticos diferenciales (causas principales)</summary>
+      <ul id="ddxBox"></ul>
+    </details>
+
+    <details class="extra">
+      <summary>Cálculos aplicados</summary>
+      <ul id="calcBox"></ul>
+    </details>
+
+    <div class="foot-actions">
+      <button type="button" class="btn-sec teal" onclick="copySummary()">Copiar resumen</button>
+      <button type="button" class="btn-sec" onclick="resetAll()">Nuevo paciente</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let sample = 'arterial';
+let altitude = 0;
+let lastSummary = '';
+let deferredPrompt = null;
+
+// Botón nativo de instalación PWA (Android/Chrome/Edge)
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('btnInstall');
+  btn.style.display = 'inline-block';
+  btn.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') toast('Instalando GASOCLINIC...');
+    deferredPrompt = null;
+    btn.style.display = 'none';
+  };
+});
+
+window.addEventListener('appinstalled', () => {
+  toast('GASOCLINIC instalado');
+  document.getElementById('btnInstall').style.display = 'none';
+});
+
+function parse(id) {
+  const s = document.getElementById(id).value.trim().replace(',', '.');
+  if (!s) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function f(n, d = 1) { return n === null || !Number.isFinite(n) ? '—' : n.toFixed(d); }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function setSample(type) {
+  sample = type;
+  document.getElementById('btnArt').classList.toggle('active', type === 'arterial');
+  document.getElementById('btnVen').classList.toggle('active', type === 'venosa');
+  document.getElementById('lblCo2').textContent = type === 'venosa' ? 'PvCO₂' : 'PaCO₂';
+  document.getElementById('lblO2').textContent = type === 'venosa' ? 'PvO₂' : 'PaO₂';
+}
+
+function setAlt(m) {
+  altitude = m;
+  document.querySelectorAll('.pill').forEach(p => {
+    p.classList.toggle('active', Number(p.dataset.alt) === m);
+  });
+}
+
+function analyze() {
+  const ph = parse('ph'), co2 = parse('pco2'), hco3 = parse('hco3');
+  const na = parse('na'), k = parse('k'), cl = parse('cl');
+  const lac = parse('lac'), alb = parse('alb'), glu = parse('glu');
+  const po2 = parse('po2'), fio2 = parse('fio2');
+
+  const errs = [];
+  const check = (v, nm, mn, mx) => {
+    if (Number.isNaN(v)) errs.push(`${nm} inválido`);
+    else if (v !== null && (v < mn || v > mx)) errs.push(`${nm} fuera de rango (${mn}–${mx})`);
+  };
+  check(ph, 'pH', 6.5, 7.9); check(co2, 'PCO₂', 5, 180); check(hco3, 'HCO₃⁻', 1, 70);
+  check(na, 'Na⁺', 90, 200); check(k, 'K⁺', 1, 12); check(cl, 'Cl⁻', 50, 160);
+  check(lac, 'Lactato', 0, 35); check(alb, 'Albúmina', 0.5, 7); check(po2, 'PO₂', 5, 700); check(fio2, 'FiO₂', 21, 100);
+
+  if (ph === null || co2 === null || hco3 === null) {
+    errs.push('Completa al menos pH, PCO₂ y HCO₃⁻');
+  }
+  if (errs.length) { alert(errs.join('\n')); return; }
+
+  const isVen = sample === 'venosa';
+  const phLo = isVen ? 7.31 : 7.35, phHi = isVen ? 7.41 : 7.45;
+  const co2Lo = isVen ? 41 : 35, co2Hi = isVen ? 51 : 45;
+
+  const alerts = [];
+  const calcs = [];
+  const ddx = [];
+  const tx = [];
+  const donts = [];
+
+  const phExp = 6.1 + Math.log10(hco3 / (0.03 * co2));
+  if (Math.abs(phExp - ph) > 0.12) {
+    alerts.push({ t: 'warn', title: 'Revisar transcripción', body: `pH teórico ~${f(phExp,2)} (medido ${f(ph,2)}).` });
+  }
+  if (isVen) {
+    alerts.push({ t: 'warn', title: 'Muestra venosa', body: 'No usar PvO₂ para P/F ni hipoxemia. Fórmulas de compensación son orientativas.' });
+  }
+
+  let primary = 'normal', dxTitle = 'Equilibrio ácido-base normal', comp = 'Parámetros en rango habitual.';
+  let sec = [];
+
+  if (ph < phLo) {
+    if (hco3 < 22 && co2 <= co2Hi) primary = 'met_acid';
+    else if (co2 > co2Hi && hco3 >= 22) primary = 'resp_acid';
+    else if (hco3 < 22 && co2 > co2Hi) primary = 'mix_acid';
+    else primary = 'disc';
+  } else if (ph > phHi) {
+    if (hco3 > 26 && co2 >= co2Lo) primary = 'met_alk';
+    else if (co2 < co2Lo && hco3 <= 26) primary = 'resp_alk';
+    else if (hco3 > 26 && co2 < co2Lo) primary = 'mix_alk';
+    else primary = 'disc';
+  } else if (co2 < co2Lo || co2 > co2Hi || hco3 < 22 || hco3 > 26) {
+    primary = 'comp_mix';
+  }
+
+  let winter = null;
+  if (primary === 'met_acid' && !isVen) {
+    const exp = 1.5 * hco3 + 8;
+    winter = [exp - 2, exp + 2];
+    calcs.push(`Winter: PaCO₂ esperada = ${f(exp,1)} ± 2 (${f(winter[0],1)}–${f(winter[1],1)} mmHg)`);
+    if (co2 > winter[1]) {
+      comp = `PaCO₂ (${f(co2,1)}) > esperada → Acidosis respiratoria asociada.`;
+      sec.push('acidosis respiratoria');
+      alerts.push({ t: 'crit', title: 'Fallo de compensación ventilatoria', body: 'Riesgo de fatiga muscular respiratoria. Preparar VNI/IOT si agotamiento.' });
+    } else if (co2 < winter[0]) {
+      comp = `PaCO₂ (${f(co2,1)}) < esperada → Alcalosis respiratoria asociada.`;
+      sec.push('alcalosis respiratoria');
+    } else {
+      comp = `Compensación respiratoria adecuada (Winter ${f(winter[0],1)}–${f(winter[1],1)}).`;
+    }
+  } else if (primary === 'met_alk' && !isVen) {
+    const exp = 40 + 0.7 * (hco3 - 24);
+    calcs.push(`Compensación alcalosis met.: PaCO₂ esperada = ${f(exp-2,1)}–${f(exp+2,1)} mmHg`);
+    if (co2 < exp - 2) { comp = 'Alcalosis respiratoria asociada.'; sec.push('alcalosis respiratoria'); }
+    else if (co2 > exp + 2) { comp = 'Acidosis respiratoria asociada.'; sec.push('acidosis respiratoria'); }
+    else comp = 'Compensación respiratoria adecuada.';
+  } else if (primary === 'resp_acid' && !isVen) {
+    const d = (co2 - 40) / 10;
+    const ac = 24 + d * 1, chLo = 24 + d * 3.5, chHi = 24 + d * 4;
+    calcs.push(`Acidosis resp.: HCO₃⁻ aguda ~${f(ac,1)} | crónica ~${f(chLo,1)}–${f(chHi,1)} mmol/L`);
+    if (Math.abs(hco3 - ac) <= 2) comp = 'Compatible con acidosis respiratoria AGUDA.';
+    else if (hco3 >= chLo - 2 && hco3 <= chHi + 2) comp = 'Compatible con acidosis respiratoria CRÓNICA compensada.';
+    else if (hco3 > ac + 2 && hco3 < chLo - 2) comp = 'Zona intermedia: probable aguda sobre crónica.';
+    else if (hco3 > chHi + 2) { comp = 'Alcalosis metabólica asociada.'; sec.push('alcalosis metabólica'); }
+    else { comp = 'Acidosis metabólica asociada.'; sec.push('acidosis metabólica'); }
+  } else if (primary === 'resp_alk' && !isVen) {
+    const d = (40 - co2) / 10;
+    const ac = 24 - d * 2, chLo = 24 - d * 5, chHi = 24 - d * 4;
+    calcs.push(`Alcalosis resp.: HCO₃⁻ aguda ~${f(ac,1)} | crónica ~${f(chLo,1)}–${f(chHi,1)} mmol/L`);
+    if (Math.abs(hco3 - ac) <= 2) comp = 'Compatible con alcalosis respiratoria AGUDA.';
+    else if (hco3 >= chLo - 2 && hco3 <= chHi + 2) comp = 'Compatible con alcalosis respiratoria CRÓNICA.';
+    else if (hco3 < chLo - 2) { comp = 'Acidosis metabólica asociada.'; sec.push('acidosis metabólica'); }
+    else comp = 'Correlacionar cronicidad con clínica.';
+  } else if (primary === 'mix_acid') {
+    comp = 'Trastorno mixto franco: HCO₃⁻ bajo + PCO₂ alta.';
+    sec.push('acidosis respiratoria');
+  } else if (primary === 'mix_alk') {
+    comp = 'Trastorno mixto franco: HCO₃⁻ alto + PCO₂ baja.';
+    sec.push('alcalosis respiratoria');
+  } else if (primary === 'comp_mix') {
+    comp = 'pH normal con PCO₂ y HCO₃⁻ alterados: trastorno mixto equilibrado o compensación crónica.';
+  }
+
+  let ag = null, agCorr = null, agHigh = false, delta = null;
+  if (na !== null && cl !== null) {
+    ag = na - (cl + hco3);
+    calcs.push(`Anion Gap = ${f(na,0)} − (${f(cl,0)} + ${f(hco3,1)}) = ${f(ag,1)} mmol/L (ref. 8–12)`);
+    if (alb !== null) {
+      agCorr = ag + 2.5 * (4 - alb);
+      calcs.push(`AG corregido = ${f(ag,1)} + 2,5 × (4 − ${f(alb,1)}) = ${f(agCorr,1)} mmol/L`);
+    }
+    const agUse = agCorr ?? ag;
+    agHigh = agUse > 12;
+    if (agHigh && hco3 < 24) {
+      delta = (agUse - 12) / (24 - hco3);
+      const dTxt = delta < 0.4 ? 'hiperclorémica pura' : delta < 1 ? 'AG alto + hiperclorémica' : delta <= 2 ? 'AG alto pura' : 'alcalosis met. o retención CO₂ previa asociada';
+      calcs.push(`Delta Ratio = ${f(delta,2)} (${dTxt})`);
+    }
+  }
+
+  let pf = null;
+  const pb = 760 * Math.pow(1 - 2.25577e-5 * altitude, 5.25588);
+  const po2Base = Math.max(45, 80 - (altitude / 1000) * 11);
+  if (!isVen && po2 !== null && fio2 !== null) {
+    pf = po2 / (fio2 / 100);
+    const pao2Alv = (fio2 / 100) * (pb - 47) - (co2 / 0.8);
+    calcs.push(`P/F = ${f(pf,0)} | Altitud ${altitude} m (PB ${f(pb,0)} mmHg) | Gradiente A-a = ${f(pao2Alv - po2,1)} mmHg`);
+  }
+
+  const agLabel = ag === null ? '' : (agHigh ? ' (AG elevado)' : ' (AG normal)');
+  if (primary === 'met_acid') dxTitle = `Acidosis metabólica${agLabel}` + (sec.length ? ` + ${sec[0]}` : '');
+  else if (primary === 'met_alk') dxTitle = 'Alcalosis metabólica' + (sec.length ? ` + ${sec[0]}` : '');
+  else if (primary === 'resp_acid') dxTitle = 'Acidosis respiratoria' + (sec.length ? ` + ${sec[0]}` : '');
+  else if (primary === 'resp_alk') dxTitle = 'Alcalosis respiratoria' + (sec.length ? ` + ${sec[0]}` : '');
+  else if (primary === 'mix_acid') dxTitle = `Acidosis mixta (metabólica${agLabel} + respiratoria)`;
+  else if (primary === 'mix_alk') dxTitle = 'Alcalosis mixta (metabólica + respiratoria)';
+  else if (primary === 'comp_mix') dxTitle = 'Trastorno mixto o compensación crónica (pH normal)';
+  else if (primary === 'normal' && agHigh) dxTitle = 'pH normal con Anion Gap elevado (trastorno oculto)';
+
+  if (ph < 7.20) alerts.push({ t: 'crit', title: `Acidemia grave (pH ${f(ph,2)})`, body: 'Riesgo de inestabilidad hemodinámica y arritmias. M.O.V. + tratar causa + valorar UCI.' });
+  if (ph > 7.55) alerts.push({ t: 'crit', title: `Alcalemia grave (pH ${f(ph,2)})`, body: 'Riesgo de arritmias, convulsiones e hipocalcemia. Monitorizar ECG y K⁺.' });
+  if (k !== null && k >= 6.0) alerts.push({ t: 'crit', title: `Hiperpotasemia grave (K⁺ ${f(k,1)})`, body: 'ECG INMEDIATO → Gluconato Ca 10% 10 mL IV lento → Insulina 10 UI + SG → Salbutamol NBZ.' });
+  else if (k !== null && k > 5.0) alerts.push({ t: 'warn', title: `K⁺ elevado (${f(k,1)})`, body: 'Hacer ECG, revisar función renal y descartar hemólisis.' });
+  if (k !== null && k < 3.3) alerts.push({ t: 'crit', title: `Hipopotasemia (K⁺ ${f(k,1)})`, body: 'Reponer KCl IV antes de iniciar insulina (riesgo de arritmia mortal).' });
+  if (lac !== null && lac >= 4.0) alerts.push({ t: 'crit', title: `Hiperlactatemia grave (${f(lac,1)} mmol/L)`, body: 'Evaluar choque/sepsis/isquemia. Restaurar perfusión y repetir lactato en 2–4 h.' });
+  if (!isVen && co2 >= 60 && ph < 7.30) alerts.push({ t: 'crit', title: `Hipercapnia grave (PaCO₂ ${f(co2,1)})`, body: 'Evaluar Glasgow y esfuerzo respiratorio. Valorar VNI (BiPAP) o IOT.' });
+  if (!isVen && po2 !== null && po2 < (altitude >= 1500 ? po2Base - 10 : 60)) {
+    alerts.push({ t: 'warn', title: `Hipoxemia (PaO₂ ${f(po2,1)} mmHg)`, body: `Titular O₂ (objetivo 94–98% general; 88–92% si EPOC). Altitud: ${altitude} m.` });
+  }
+
+  const isMetAcid = primary === 'met_acid' || primary === 'mix_acid' || sec.includes('acidosis metabólica');
+  const isRespAcid = primary === 'resp_acid' || primary === 'mix_acid' || sec.includes('acidosis respiratoria');
+  const isMetAlk = primary === 'met_alk' || primary === 'mix_alk';
+  const isRespAlk = primary === 'resp_alk' || primary === 'mix_alk';
+
+  tx.push('<strong>M.O.V. + ABCDE:</strong> Monitor ECG/PA/SatO₂, acceso venoso, glucemia capilar y relleno capilar.');
+
+  if (lac !== null && lac >= 2.0) {
+    tx.push('<strong>Hipoperfusión / Sepsis:</strong> Ringer Lactato guiado por respuesta (evitar sobrecarga); antibiótico IV en la 1.ª h si foco infeccioso; Noradrenalina si PAM &lt; 65 mmHg.');
+    donts.push('NO administrar bicarbonato IV de rutina por lactato elevado.');
+  }
+  if (glu !== null && glu >= 200 && isMetAcid) {
+    tx.push('<strong>Protocolo CAD:</strong> SF 0,9% o RL 15–20 mL/kg en 1.ª h. Insulina regular IV <strong>0,1 UI/kg/h SOLO si K⁺ ≥ 3,3</strong> (si K⁺ &lt; 3,3 reponer KCl primero).');
+    donts.push('NO iniciar insulina con K⁺ < 3,3 mmol/L.');
+  }
+  if (k !== null && k >= 6.0) {
+    tx.push('<strong>Hiperpotasemia (3 pasos):</strong> 1) Gluconato Ca 10% 10 mL IV en 3–5 min (si ECG alterado); 2) Insulina 10 UI + 25–50 g glucosa IV + Salbutamol 10–20 mg NBZ; 3) Furosemida 40 mg IV / diálisis si refractaria.');
+  }
+  if (isRespAcid) {
+    tx.push('<strong>Ventilación / O₂:</strong> O₂ titulado (<strong>88–92%</strong> si EPOC). Broncodilatadores si broncoespasmo; Naloxona 0,4 mg IV si sospecha opioides. <strong>VNI (BiPAP)</strong> si EPOC/EAP consciente; <strong>IOT</strong> si fatiga o Glasgow ≤ 8.');
+    donts.push('NO dar O₂ al 100% indiscriminado en retenedor crónico de CO₂.');
+  }
+  if (isMetAlk) {
+    tx.push('<strong>Alcalosis metabólica:</strong> SF 0,9% + KCl si depleción de volumen (vómitos/diuréticos). Suspender diuréticos si posible.');
+  }
+  if (isRespAlk) {
+    tx.push('<strong>Alcalosis respiratoria:</strong> Descartar hipoxemia, TEP, sepsis o salicilatos antes de atribuir a ansiedad.');
+  }
+  if (isMetAcid) {
+    tx.push('<strong>Bicarbonato IV:</strong> Solo considerar si <strong>pH ≤ 7,15–7,20 + LRA moderada-grave</strong>, pérdidas masivas GI o intoxicación (tricíclicos/salicilatos).');
+  }
+  tx.push('<strong>Reevaluar:</strong> Gasometría en 30–60 min (si cambio ventilatorio) o 2–4 h (si reanimación metabólica).');
+
+  if (isMetAcid && agHigh) ddx.push('<strong>AG elevado (GOLDMARK):</strong> Lactato (choque/sepsis/isquemia), Cetoacidosis (CAD/alcohol), Uremia (LRA/ERC), Tóxicos (salicilatos, metanol, etilenglicol).');
+  if (isMetAcid && !agHigh && ag !== null) ddx.push('<strong>AG normal (hiperclorémica):</strong> Diarrea, fístulas GI, exceso de SF 0,9%, acidosis tubular renal.');
+  if (isMetAcid && ag === null) ddx.push('Falta Na⁺/Cl⁻ para calcular Anion Gap (pedir ionograma + lactato).');
+  if (isRespAcid) ddx.push('<strong>Hipoventilación:</strong> Fatiga respiratoria, EPOC/asma grave, opioides/sedantes, obstrucción aérea, neuromuscular.');
+  if (isMetAlk) ddx.push('<strong>Alcalosis metabólica:</strong> Vómitos/SNG, diuréticos, hipopotasemia, hiperaldosteronismo.');
+  if (isRespAlk) ddx.push('<strong>Hiperventilación:</strong> Hipoxemia, TEP, sepsis precoz, salicilatos, dolor/ansiedad (exclusión).');
+  if (!ddx.length) ddx.push('Gasometría normal no descarta TEP, SCA, sepsis inicial ni intoxicación temprana.');
+
+  const sev = alerts.some(a => a.t === 'crit') ? 'sev-crit' : (alerts.length || primary !== 'normal' ? 'sev-warn' : 'sev-ok');
+  const banner = document.getElementById('dxBanner');
+  banner.className = `dx-banner ${sev}`;
+  document.getElementById('dxMain').textContent = dxTitle;
+  document.getElementById('dxSub').textContent = comp;
+
+  document.getElementById('alertsBox').innerHTML = alerts.map(a =>
+    `<div class="alert ${a.t === 'warn' ? 'warn' : ''}"><strong>${a.title}</strong>${a.body}</div>`
+  ).join('');
+
+  const kpis = [
+    { l: 'pH', v: f(ph,2), tag: ph < phLo ? 'Acidemia' : ph > phHi ? 'Alcalemia' : 'Normal', c: ph < 7.2 || ph > 7.55 ? 't-crit' : (ph < phLo || ph > phHi ? 't-warn' : 't-ok') },
+    { l: isVen ? 'PvCO₂' : 'PaCO₂', v: f(co2,1), tag: winter ? `Win ${f(winter[0],0)}–${f(winter[1],0)}` : 'mmHg', c: 't-info' },
+    { l: 'HCO₃⁻', v: f(hco3,1), tag: hco3 < 22 ? 'Bajo' : hco3 > 26 ? 'Alto' : 'Normal', c: hco3 < 22 || hco3 > 26 ? 't-warn' : 't-ok' }
+  ];
+  if (ag !== null) {
+    const val = agCorr !== null ? `${f(agCorr,1)}*` : f(ag,1);
+    kpis.push({ l: agCorr !== null ? 'AG Corr.' : 'Anion Gap', v: val, tag: agHigh ? 'Elevado' : 'Normal', c: agHigh ? 't-warn' : 't-ok' });
+  }
+  if (delta !== null) kpis.push({ l: 'Delta Ratio', v: f(delta,2), tag: delta < 1 ? 'Mixta HCl' : delta > 2 ? '+Alc/Crón' : 'AG pura', c: 't-info' });
+  if (lac !== null) kpis.push({ l: 'Lactato', v: f(lac,1), tag: lac >= 4 ? 'Crítico' : lac >= 2 ? 'Alto' : 'Normal', c: lac >= 4 ? 't-crit' : lac >= 2 ? 't-warn' : 't-ok' });
+  if (k !== null) kpis.push({ l: 'K⁺', v: f(k,1), tag: k >= 6 || k < 3 ? 'Crítico' : (k > 5 || k < 3.5 ? 'Alterado' : 'Normal'), c: k >= 6 || k < 3 ? 't-crit' : (k > 5 || k < 3.5 ? 't-warn' : 't-ok') });
+  if (pf !== null) kpis.push({ l: 'PaO₂/FiO₂', v: f(pf,0), tag: pf < 200 ? 'Grave' : pf < 300 ? 'Moderada' : 'OK', c: pf < 200 ? 't-crit' : pf < 300 ? 't-warn' : 't-ok' });
+
+  document.getElementById('kpiGrid').innerHTML = kpis.map(x =>
+    `<div class="kpi"><div class="k-lbl">${x.l}</div><div class="k-val">${x.v}</div><span class="k-tag ${x.c}">${x.tag}</span></div>`
+  ).join('');
+
+  document.getElementById('txBox').innerHTML =
+    `<ul class="tx-list">${tx.map(i => `<li>${i}</li>`).join('')}</ul>` +
+    (donts.length ? `<div class="dont">EVITAR: ${donts.join(' · ')}</div>` : '');
+  document.getElementById('ddxBox').innerHTML = ddx.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('calcBox').innerHTML = calcs.length ? calcs.map(i => `<li>${i}</li>`).join('') : '<li>Sin cálculos adicionales.</li>';
+
+  lastSummary = [
+    `GASOMETRÍA (${sample.toUpperCase()} · ${altitude}m): pH ${f(ph,2)} | PCO2 ${f(co2,1)} | HCO3 ${f(hco3,1)}` +
+    (ag !== null ? ` | AG ${f(agCorr ?? ag,1)}${agCorr ? ' (corr)' : ''}` : '') +
+    (lac !== null ? ` | Lac ${f(lac,1)}` : '') +
+    (k !== null ? ` | K ${f(k,1)}` : '') +
+    (pf !== null ? ` | P/F ${f(pf,0)}` : ''),
+    `DX: ${dxTitle}. ${comp}`
+  ].join('\n');
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('dxBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copySummary() {
+  if (!lastSummary) return;
+  navigator.clipboard?.writeText(lastSummary).then(() => toast('Resumen copiado'));
+}
+
+function loadExample() {
+  setSample('arterial'); setAlt(0);
+  document.getElementById('ph').value = '7.17';
+  document.getElementById('pco2').value = '34';
+  document.getElementById('hco3').value = '12';
+  document.getElementById('na').value = '140';
+  document.getElementById('k').value = '5.4';
+  document.getElementById('cl').value = '106';
+  document.getElementById('lac').value = '4.4';
+  document.getElementById('po2').value = '62';
+  document.getElementById('fio2').value = '21';
+  document.getElementById('alb').value = '';
+  document.getElementById('glu').value = '';
+  analyze();
+}
+
+function resetAll() {
+  ['ph','pco2','hco3','na','k','cl','lac','alb','glu','po2','fio2'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('results').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
