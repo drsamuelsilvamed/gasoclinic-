@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>GASOCLINIC — Urgencias</title>
-  <meta name="description" content="Interpretación rápida de gasometría arterial y venosa en urgencias (100% offline)." />
+  <meta name="description" content="Interpretación rápida de gasometría arterial y venosa en urgencias con método de 6 pasos (100% offline)." />
   <meta name="theme-color" content="#0F2747" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -37,7 +37,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.45;
       padding-bottom: 48px;
     }
 
@@ -47,7 +47,7 @@
       padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -93,8 +93,42 @@
     }
     .btn-top:active { opacity: 0.8; }
 
+    /* Navigation Tabs */
+    .nav-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: sticky;
+      top: 50px;
+      z-index: 50;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      flex: 1;
+      min-width: max-content;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--teal);
+      background: rgba(13,148,136,0.04);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
     main {
-      max-width: 720px;
+      max-width: 760px;
       margin: 14px auto;
       padding: 0 12px;
     }
@@ -129,7 +163,7 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
 
-    .alt-pills { display: flex; gap: 4px; }
+    .alt-pills { display: flex; gap: 4px; flex-wrap: wrap; }
     .pill {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -168,7 +202,7 @@
     .field label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 4px;
@@ -177,8 +211,8 @@
     }
     .field input {
       width: 100%;
-      padding: 10px;
-      font-size: 1.05rem;
+      padding: 10px 6px;
+      font-size: 1.02rem;
       font-weight: 700;
       border: 1.5px solid var(--border);
       border-radius: 9px;
@@ -350,6 +384,124 @@
     }
     details.extra li { margin-bottom: 4px; }
 
+    /* Step-by-step trace */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .step-body strong { color: var(--navy); display: block; font-size: 0.82rem; }
+
+    /* Reference / Protocol cards */
+    .ref-h {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: var(--blue);
+    }
+    .badge.teal { background: #CCFBF1; color: #0F766E; }
+    .badge.crit { background: var(--crit-bg); color: var(--crit); }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+    .ref-table th, .ref-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .ref-table th {
+      background: #F1F5F9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .formula-box {
+      background: #F8FAFC;
+      border-left: 3.5px solid var(--teal);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      margin: 6px 0;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Case cards */
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .case-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .case-vals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .case-chip {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .btn-load-case {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .foot-actions {
       display: flex;
       gap: 8px;
@@ -403,108 +555,275 @@
   </div>
 </header>
 
+<nav class="nav-tabs" role="tablist">
+  <button type="button" class="nav-tab active" data-tab="calc" onclick="switchTab('calc')">Calculadora</button>
+  <button type="button" class="nav-tab" data-tab="steps" onclick="switchTab('steps')">Método 6 Pasos</button>
+  <button type="button" class="nav-tab" data-tab="tech" onclick="switchTab('tech')">Técnica y VM</button>
+  <button type="button" class="nav-tab" data-tab="cases" onclick="switchTab('cases')">Casos Clínicos</button>
+</nav>
+
 <main>
-  <div class="card">
-    <div class="seg-row">
-      <div class="seg" role="group">
-        <button type="button" id="btnArt" class="active" onclick="setSample('arterial')">Arterial</button>
-        <button type="button" id="btnVen" onclick="setSample('venosa')">Venosa</button>
+  <!-- TAB 1: CALCULADORA -->
+  <section id="tab-calc" class="tab-pane active">
+    <div class="card">
+      <div class="seg-row">
+        <div class="seg" role="group">
+          <button type="button" id="btnArt" class="active" onclick="setSample('arterial')">Arterial</button>
+          <button type="button" id="btnVen" onclick="setSample('venosa')">Venosa</button>
+        </div>
+        <div class="alt-pills">
+          <button type="button" class="pill active" data-alt="0" onclick="setAlt(0)">0 m</button>
+          <button type="button" class="pill" data-alt="2570" onclick="setAlt(2570)">CBB 2570 m</button>
+          <button type="button" class="pill" data-alt="3640" onclick="setAlt(3640)">LPZ 3640 m</button>
+        </div>
       </div>
-      <div class="alt-pills">
-        <button type="button" class="pill active" data-alt="0" onclick="setAlt(0)">0 m</button>
-        <button type="button" class="pill" data-alt="2570" onclick="setAlt(2570)">CBB 2570 m</button>
-        <button type="button" class="pill" data-alt="3640" onclick="setAlt(3640)">LPZ 3640 m</button>
+
+      <div class="core-grid">
+        <div class="field">
+          <label for="ph">pH</label>
+          <input id="ph" type="text" inputmode="decimal" placeholder="7.35–7.45" />
+        </div>
+        <div class="field">
+          <label for="pco2"><span id="lblCo2">PaCO₂</span></label>
+          <input id="pco2" type="text" inputmode="decimal" placeholder="35–45" />
+        </div>
+        <div class="field">
+          <label for="hco3">HCO₃⁻</label>
+          <input id="hco3" type="text" inputmode="decimal" placeholder="22–26" />
+        </div>
       </div>
+
+      <details class="opt" id="optBox" open>
+        <summary>Electrolitos, Gap Osmolar, Oxigenación y Peso (opcional)</summary>
+        <div class="sub-grid">
+          <div class="field">
+            <label for="na">Na⁺</label>
+            <input id="na" type="text" inputmode="decimal" placeholder="140" />
+          </div>
+          <div class="field">
+            <label for="k">K⁺</label>
+            <input id="k" type="text" inputmode="decimal" placeholder="4.0" />
+          </div>
+          <div class="field">
+            <label for="cl">Cl⁻</label>
+            <input id="cl" type="text" inputmode="decimal" placeholder="104" />
+          </div>
+          <div class="field">
+            <label for="be">Base Excess</label>
+            <input id="be" type="text" inputmode="text" placeholder="-3 a +3" />
+          </div>
+          <div class="field">
+            <label for="lac">Lactato</label>
+            <input id="lac" type="text" inputmode="decimal" placeholder="mmol/L" />
+          </div>
+          <div class="field">
+            <label for="alb">Albúmina</label>
+            <input id="alb" type="text" inputmode="decimal" placeholder="g/dL" />
+          </div>
+          <div class="field">
+            <label for="glu">Glucosa</label>
+            <input id="glu" type="text" inputmode="decimal" placeholder="mg/dL" />
+          </div>
+          <div class="field">
+            <label for="urea">Urea</label>
+            <input id="urea" type="text" inputmode="decimal" placeholder="mg/dL" />
+          </div>
+          <div class="field">
+            <label for="osm">Osm. Medida</label>
+            <input id="osm" type="text" inputmode="decimal" placeholder="mOsm/kg" />
+          </div>
+          <div class="field">
+            <label for="po2"><span id="lblO2">PaO₂</span></label>
+            <input id="po2" type="text" inputmode="decimal" placeholder="mmHg" />
+          </div>
+          <div class="field">
+            <label for="fio2">FiO₂ %</label>
+            <input id="fio2" type="text" inputmode="decimal" placeholder="21–100" />
+          </div>
+          <div class="field">
+            <label for="peso">Peso (kg)</label>
+            <input id="peso" type="text" inputmode="decimal" placeholder="kg (dosis)" />
+          </div>
+        </div>
+      </details>
+
+      <button type="button" class="btn-go" onclick="analyze()">INTERPRETAR AHORA</button>
     </div>
 
-    <div class="core-grid">
-      <div class="field">
-        <label for="ph">pH</label>
-        <input id="ph" type="text" inputmode="decimal" placeholder="7.35–7.45" />
+    <section id="results">
+      <div id="dxBanner" class="dx-banner">
+        <div class="dx-kicker" id="dxKicker">DIAGNÓSTICO GASOMÉTRICO</div>
+        <div class="dx-main" id="dxMain">—</div>
+        <p class="dx-sub" id="dxSub">—</p>
       </div>
-      <div class="field">
-        <label for="pco2"><span id="lblCo2">PaCO₂</span></label>
-        <input id="pco2" type="text" inputmode="decimal" placeholder="35–45" />
+
+      <div id="alertsBox"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="sec-title">
+          <span>Conducta inmediata (Urgencias)</span>
+          <span style="color:var(--teal);font-size:0.74rem;">M.O.V. + ABCDE</span>
+        </div>
+        <div id="txBox"></div>
       </div>
-      <div class="field">
-        <label for="hco3">HCO₃⁻</label>
-        <input id="hco3" type="text" inputmode="decimal" placeholder="22–26" />
+
+      <details class="extra" open>
+        <summary>Lectura Cráneo-Caudal (Método 6 Pasos)</summary>
+        <div class="step-list" id="stepsBox"></div>
+      </details>
+
+      <details class="extra">
+        <summary>Diagnósticos diferenciales (IRA &amp; CIA / GOLDMARK)</summary>
+        <ul id="ddxBox"></ul>
+      </details>
+
+      <details class="extra">
+        <summary>Cálculos aplicados</summary>
+        <ul id="calcBox"></ul>
+      </details>
+
+      <div class="foot-actions">
+        <button type="button" class="btn-sec teal" onclick="copySummary()">Copiar resumen</button>
+        <button type="button" class="btn-sec" onclick="resetAll()">Nuevo paciente</button>
       </div>
+    </section>
+  </section>
+
+  <!-- TAB 2: MÉTODO 6 PASOS -->
+  <section id="tab-steps" class="tab-pane">
+    <div class="card">
+      <div class="ref-h">
+        <span>Roteiro Cráneo-Caudal (Fisiología)</span>
+        <span class="badge teal">1º pH → 2º CO₂ → 3º HCO₃⁻</span>
+      </div>
+      <table class="ref-table">
+        <thead>
+          <tr><th>Órgano / Parámetro</th><th>Rango Normal</th><th>Tiempo de Respuesta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cerebro (pH)</strong></td><td>7.35 – 7.45</td><td><strong>Inmediato</strong> (comando central)</td></tr>
+          <tr><td><strong>Pulmón (PCO₂)</strong></td><td>35 – 45 mmHg</td><td><strong>~20 minutos</strong> (hiper/hipoventila)</td></tr>
+          <tr><td><strong>Riñón (HCO₃⁻)</strong></td><td>22 – 26 mmol/L</td><td><strong>3 a 5 días</strong> (reabsorbe/produce HCO₃⁻)</td></tr>
+        </tbody>
+      </table>
+      <div class="formula-box">
+        Ecuación tampón: H⁺ + HCO₃⁻ ⇌ H₂CO₃ ⇌ H₂O + CO₂ (Anhidrasa carbónica).<br/>
+        pH &lt; 6.85 o pH &gt; 7.95 → Incompatible con la vida (muerte celular / desnaturalización proteica).
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);margin:6px 0 0;">
+        <strong>Acidosis ≠ Acidemia:</strong> Acidosis es el proceso primario y puede cursar con pH normal (ej. paciente dialítico con pH 7.41 y HCO₃⁻ 15). Acidemia es pH &lt; 7.35.
+      </p>
     </div>
-
-    <details class="opt" id="optBox" open>
-      <summary>Electrolitos, Lactato y Oxigenación (opcional)</summary>
-      <div class="sub-grid">
-        <div class="field">
-          <label for="na">Na⁺</label>
-          <input id="na" type="text" inputmode="decimal" placeholder="140" />
-        </div>
-        <div class="field">
-          <label for="k">K⁺</label>
-          <input id="k" type="text" inputmode="decimal" placeholder="4.0" />
-        </div>
-        <div class="field">
-          <label for="cl">Cl⁻</label>
-          <input id="cl" type="text" inputmode="decimal" placeholder="104" />
-        </div>
-        <div class="field">
-          <label for="lac">Lactato</label>
-          <input id="lac" type="text" inputmode="decimal" placeholder="mmol/L" />
-        </div>
-        <div class="field">
-          <label for="alb">Albúmina</label>
-          <input id="alb" type="text" inputmode="decimal" placeholder="g/dL" />
-        </div>
-        <div class="field">
-          <label for="glu">Glucosa</label>
-          <input id="glu" type="text" inputmode="decimal" placeholder="mg/dL" />
-        </div>
-        <div class="field">
-          <label for="po2"><span id="lblO2">PaO₂</span></label>
-          <input id="po2" type="text" inputmode="decimal" placeholder="mmHg" />
-        </div>
-        <div class="field">
-          <label for="fio2">FiO₂ %</label>
-          <input id="fio2" type="text" inputmode="decimal" placeholder="21–100" />
-        </div>
-      </div>
-    </details>
-
-    <button type="button" class="btn-go" onclick="analyze()">INTERPRETAR AHORA</button>
-  </div>
-
-  <section id="results">
-    <div id="dxBanner" class="dx-banner">
-      <div class="dx-kicker" id="dxKicker">DIAGNÓSTICO GASOMÉTRICO</div>
-      <div class="dx-main" id="dxMain">—</div>
-      <p class="dx-sub" id="dxSub">—</p>
-    </div>
-
-    <div id="alertsBox"></div>
-    <div class="kpi-grid" id="kpiGrid"></div>
 
     <div class="card">
-      <div class="sec-title">
-        <span>Conducta inmediata (Urgencias)</span>
-        <span style="color:var(--teal);font-size:0.74rem;">M.O.V. + ABCDE</span>
+      <div class="ref-h">
+        <span>Pasos 1, 2 y 3: Primario y Compensación</span>
+        <span class="badge">Sin memorizar Winter</span>
       </div>
-      <div id="txBox"></div>
+      <ul class="tx-list">
+        <li><strong>Paso 1 (pH):</strong> ¿Acidemia (&lt; 7.35) o Alcalemia (&gt; 7.45)?</li>
+        <li><strong>Paso 2 (PCO₂):</strong> Flechas en <strong>sentido contrario</strong> al pH = <strong>Respiratorio</strong>. Flechas en el <strong>mismo sentido</strong> = <strong>Metabólico</strong>.</li>
+        <li><strong>Paso 3A (Metabólico — Atajo UpToDate):</strong> Para HCO₃⁻ entre 7 y 22, la <strong>PaCO₂ esperada ≈ últimas 2 cifras decimales del pH (± 4)</strong>. Ej: pH 7.25 → PaCO₂ ~25 mmHg (límite máximo de compensación: 8–12 mmHg). Si HCO₃⁻ &lt; 7, usar <strong>Winter</strong>: <code>1.5 × HCO₃⁻ + 8 ± 2</code>.</li>
+        <li><strong>Paso 3B (Respiratorio — Regla 10-40):</strong> Por cada Δ10 mmHg de PCO₂ respecto a 40, el HCO₃⁻ (base 24) varía:
+          <br/>• Acidosis Resp. <strong>Aguda</strong>: +1 | <strong>Crónica</strong>: +4 (10-40-1 / 10-40-4)
+          <br/>• Alcalosis Resp. <strong>Aguda</strong>: −2 | <strong>Crónica</strong>: −5 (10-40-2 / 10-40-5)
+        </li>
+      </ul>
     </div>
 
-    <details class="extra">
-      <summary>Diagnósticos diferenciales (causas principales)</summary>
-      <ul id="ddxBox"></ul>
-    </details>
-
-    <details class="extra">
-      <summary>Cálculos aplicados</summary>
-      <ul id="calcBox"></ul>
-    </details>
-
-    <div class="foot-actions">
-      <button type="button" class="btn-sec teal" onclick="copySummary()">Copiar resumen</button>
-      <button type="button" class="btn-sec" onclick="resetAll()">Nuevo paciente</button>
+    <div class="card">
+      <div class="ref-h">
+        <span>Pasos 4, 5 y 6: Clínica, AG, Gap Osmolar y Delta Ratio</span>
+        <span class="badge crit">Trastornos Ocultos y Triples</span>
+      </div>
+      <ul class="tx-list">
+        <li><strong>Paso 4 (Clínica y BE):</strong> El trastorno más frecuente en urgencias graves es la <strong>acidosis metabólica</strong> (signo clásico: hiperventilación / Kussmaul). <strong>Base Excess</strong> (ref. −3 a +3): negativo en acidemia, positivo en alcalemia.</li>
+        <li><strong>Paso 5 (Anion Gap):</strong> <code>AG = Na⁺ − (Cl⁻ + HCO₃⁻)</code> (normal 8–12; corregir por albúmina: <code>+ 2.5 × (4 − Alb)</code>).
+          <br/>• <strong>AG Normal (Hiperclorémica):</strong> Pérdida GI (diarrea, fístula pancreática), ATR 1 y 2 (con hipoK⁺), ATR 4 (con hiperK⁺), fármacos (espironolactona, IECA/BRA, AINEs).
+          <br/>• <strong>AG Elevado (&gt; 12) — "IRA &amp; CIA" / GOLDMARK:</strong> <strong>I</strong>RA (uremia), <strong>C</strong>etoacidosis (CAD/alcohólica/ayuno), <strong>I</strong>ntoxicaciones (AAS, metanol, etilenglicol, ác. piroglutámico), <strong>A</strong>cidosis láctica (Tipo A: choque/hipoperfusión; Tipo B: sin choque).
+        </li>
+        <li><strong>Gap Osmolar (Intoxicaciones):</strong> <code>Osm calc = 2×Na⁺ + Glucosa/18 + Urea/6</code>. Si <code>Osm medida − Osm calc &gt; 10</code> con AG elevado → fuerte sospecha de intoxicación.</li>
+        <li><strong>Paso 6 (Delta Ratio):</strong> <code>ΔAG / ΔHCO₃⁻ = (AG − 12) / |24 − HCO₃⁻|</code>:
+          <br/>• <strong>&lt; 1:</strong> + Acidosis metabólica AG normal asociada (ej. sepsis + diarrea).
+          <br/>• <strong>1 – 2:</strong> Acidosis metabólica AG elevado pura.
+          <br/>• <strong>&gt; 2:</strong> + <strong>Alcalosis metabólica asociada</strong> (puede enmascarar pH y HCO₃⁻).
+        </li>
+      </ul>
     </div>
+
+    <div class="card">
+      <div class="ref-h">
+        <span>Uso de Bicarbonato de Sodio IV (8.4%)</span>
+        <span class="badge crit">Cuidados Críticos</span>
+      </div>
+      <ul class="tx-list">
+        <li><strong>Cuándo indicar:</strong> 1) Pérdida real de HCO₃⁻ (diarrea, fístula, ATR); 2) Hiperpotasemia asociada (shift intracelular de K⁺); 3) Acidemia grave (pH &lt; 7.1; alerta máxima &lt; 7.2).</li>
+        <li><strong>Dosis de libro:</strong> <code>(HCO₃⁻ meta − HCO₃⁻ sérico) × 0.5 × Peso (kg)</code>.</li>
+        <li><strong>Dosis práctica:</strong> <code>50 – 100 mL</code> (o <code>1 mEq/kg</code>) EV de NaHCO₃ 8.4%.</li>
+      </ul>
+      <div class="dont">
+        PRECAUCIONES: Riesgo de hipernatremia e hipervolemia. Infundir en acceso calibroso (flebitis; diluir 1:1 en SG 5% si necesario). NUNCA infundir en la misma vía que Gluconato de Calcio (precipita y obstruye el acceso).
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TÉCNICA, ERRORES Y VM -->
+  <section id="tab-tech" class="tab-pane">
+    <div class="card">
+      <div class="ref-h">
+        <span>Arterial vs. Venosa y Técnica de Punción</span>
+        <span class="badge teal">Procedimiento</span>
+      </div>
+      <ul class="tx-list">
+        <li><strong>¿Cuándo basta la Venosa?</strong> pH, HCO₃⁻ y electrolitos (Na⁺, K⁺, Cl⁻) casi no varían entre arterial y venosa. La venosa es suficiente para <strong>trastornos ácido-básicos y electrolíticos</strong> (más rápida y menos dolorosa).</li>
+        <li><strong>¿Cuándo exigir Arterial?</strong> Para evaluar <strong>oxigenación y ventilación</strong> (PaO₂, PaCO₂, P/F) y en pacientes con DVA o VM (indicar <strong>PAI / línea arterial</strong> si requiere &gt; 3 gasometrías en 24h).</li>
+        <li><strong>Técnica Radial:</strong> Jeringa 3 mL heparinizada solo en paredes · Aguja fina (insulina o scalp 23–25) · Procedimiento no estéril · Dorsiflexión de muñeca 30°–50° · Puncionar a <strong>45°</strong> hacia el pulso · Aspirar <strong>1.5 – 3.0 mL</strong> · Compresión rigurosa del sitio por <strong>5 minutos</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ref-h">
+        <span>Errores de Lectura en el Gasómetro</span>
+        <span class="badge crit">Evitar Falsos Resultados</span>
+      </div>
+      <ul class="tx-list">
+        <li><strong>Potasio falsamente muy alto (ej. K⁺ 9–10):</strong> Sospechar <strong>hemólisis</strong> en la toma/muestra. Repetir antes de tratar si no hay clínica/ECG.</li>
+        <li><strong>Demora en el procesamiento:</strong> La sangre es tejido vivo; el retraso consume O₂ (↓ PO₂) y genera CO₂ (↑ PCO₂).</li>
+        <li><strong>Burbujas de aire en la jeringa:</strong> Elevan falsamente la PO₂. Expulsar todo el aire hasta que salga una pequeña gota de sangre antes de introducir al gasómetro.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ref-h">
+        <span>Ajustes Rápidos en Ventilación Mecánica (VM)</span>
+        <span class="badge">Gasometría → Ventilador</span>
+      </div>
+      <ul class="tx-list">
+        <li><strong>PCO₂ alta (hipercapnia):</strong> <strong>↑ Volumen Minuto</strong> (aumentar Frecuencia Respiratoria o Volumen Corriente).</li>
+        <li><strong>PCO₂ baja (hipocapnia):</strong> <strong>↓ Volumen Minuto</strong> (disminuir FR o Volumen Corriente).</li>
+        <li><strong>Hipoxemia (PaO₂ / SatO₂ baja):</strong> Ajustar <strong>FiO₂</strong> o <strong>PEEP</strong>. (Cada 1 L/min de O₂ en cánula nasal eleva FiO₂ ~4%).</li>
+        <li><strong>Alcalemia en VM:</strong> Reduce el drive ventilatorio y <strong>dificulta la extubación / destete</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="ref-h">
+        <span>Perlas Clínicas de Guardia</span>
+        <span class="badge teal">Urgencias / UTI</span>
+      </div>
+      <ul class="tx-list">
+        <li><strong>Alcalosis Respiratoria y Calcio (Ansiedad):</strong> Al bajar H⁺, la albúmina fija más Ca²⁺ y cae el calcio iónico → parestesias, <strong>Signo de Chvostek</strong> (percusión facial) y <strong>Signo de Trousseau</strong> (manguito inflado). <strong>NO reponer calcio</strong>; calmar el ambiente y tratar la causa.</li>
+        <li><strong>Efecto Bohr (Acidemia grave):</strong> El exceso de H⁺ desvía la curva de Hb a la derecha (↓ afinidad por O₂), pudiendo verse PaO₂ elevada con SatO₂ baja.</li>
+        <li><strong>Test de Estrés con Furosemida (LRA KDIGO 2):</strong> 1–1.5 mg/kg EV; diuresis &lt; 200 mL en 2 horas predice ~90% de progresión a KDIGO 3 / hemodiálisis.</li>
+        <li><strong>Urgencia Dialítica (AEIOU):</strong> Acidosis refractaria, Electrolitos (hiperK⁺ refractaria), Intoxicaciones, Sobrecarga (hipervolemia), Uremia sintomática (confusión/encefalopatía).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 4: CASOS CLÍNICOS -->
+  <section id="tab-cases" class="tab-pane">
+    <div id="casesList"></div>
   </section>
 </main>
 
@@ -515,6 +834,85 @@ let sample = 'arterial';
 let altitude = 0;
 let lastSummary = '';
 let deferredPrompt = null;
+
+const CLINICAL_CASES = [
+  {
+    id: 'cad_simple',
+    title: '1. Cetoacidosis Diabética (Acidosis Metabólica Pura)',
+    desc: 'Paciente de 16 años con taquipnea (respiración de Kussmaul) por interrupción de insulina.',
+    sample: 'arterial', alt: 0,
+    vals: { ph: '7.25', pco2: '23.2', hco3: '10.5', na: '136', k: '4.9', cl: '100', glu: '420', po2: '89', fio2: '21' },
+    pearl: 'Atajo UpToDate: pH 7.25 → PCO₂ esperada ~25 (±4). Como PCO₂ es 23.2, es acidosis metabólica simple bien compensada.'
+  },
+  {
+    id: 'embarazada_oculta',
+    title: '2. Trastorno Oculto (Embarazada con Vómitos + Choque)',
+    desc: 'Gestante de 28 años con vómitos incoercibles hace 4 días, FC 144 lpm, PA 74/40 mmHg.',
+    sample: 'arterial', alt: 0,
+    vals: { ph: '7.41', pco2: '42', hco3: '26', na: '146', cl: '92' },
+    pearl: '¡Trampa clásica! pH, CO₂ y HCO₃⁻ parecen normales, pero AG = 28 y Delta Ratio = 8 (>2): Acidosis metabólica AG elevado (cetosis/lactato) + Alcalosis metabólica por vómitos.'
+  },
+  {
+    id: 'extrema_erc_sepsis',
+    title: '3. Acidosis Extrema + Sepsis sobre ERC (Triple análisis)',
+    desc: 'Paciente de 72 años, diabético en diálisis (faltó ayer), fiebre 38.4°C, confusión, CN O₂ 2 L/min (FiO₂ ~28%).',
+    sample: 'arterial', alt: 0,
+    vals: { ph: '6.60', pco2: '29', hco3: '3.1', na: '140', cl: '97', alb: '3.5', glu: '170', urea: '190', po2: '117', fio2: '28' },
+    pearl: 'HCO₃⁻ < 7 exige Winter (esperada 12.6 ± 2; tiene 29 → acidosis respiratoria asociada). AG = 40, Delta Ratio = 1.33. PaO₂ 117 con SatO₂ 90% por Efecto Bohr. Urgencia dialítica.'
+  },
+  {
+    id: 'choque_lactato',
+    title: '4. Choque Séptico con Hiperlactatemia (Ejemplo Base)',
+    desc: 'Paciente grave en sala roja con hipoperfusión tisular y acidosis metabólica AG elevado.',
+    sample: 'arterial', alt: 0,
+    vals: { ph: '7.17', pco2: '34', hco3: '12', na: '140', k: '5.4', cl: '106', lac: '4.4', po2: '62', fio2: '21', peso: '70' },
+    pearl: 'pH < 7.20 compromete respuesta a vasopresores. Winter esperada 24–28; tiene 34 → acidosis respiratoria asociada (riesgo de fatiga).'
+  },
+  {
+    id: 'epoc_cronico',
+    title: '5. Fumador Crónico (EPOC) vs. Agudización',
+    desc: 'Paciente fumador de larga data con retención crónica de CO₂ y acidemia.',
+    sample: 'arterial', alt: 0,
+    vals: { ph: '7.25', pco2: '60', hco3: '32', na: '139', cl: '98', po2: '55', fio2: '24' },
+    pearl: 'PCO₂ subió 20 sobre 40. En crónica (10-40-4), HCO₃⁻ esperado = 24 + 8 = 32. Objetivo SatO₂ en EPOC: 88–92%.'
+  }
+];
+
+function renderCases() {
+  const box = document.getElementById('casesList');
+  box.innerHTML = CLINICAL_CASES.map((c, idx) => {
+    const chips = Object.entries(c.vals).map(([k, v]) => `<span class="case-chip">${k.toUpperCase()}: ${v}</span>`).join('');
+    return `
+      <div class="case-card">
+        <div class="ref-h" style="margin-bottom:4px;"><span>${c.title}</span></div>
+        <div class="case-meta">${c.desc}</div>
+        <div class="case-vals">${chips}</div>
+        <p style="font-size:0.82rem;margin:6px 0 10px;color:var(--navy);"><strong>Perla:</strong> ${c.pearl}</p>
+        <button type="button" class="btn-load-case" onclick="loadCase(${idx})">Cargar en Calculadora</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function loadCase(idx) {
+  const c = CLINICAL_CASES[idx];
+  if (!c) return;
+  resetAll(true);
+  setSample(c.sample);
+  setAlt(c.alt);
+  Object.entries(c.vals).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  });
+  switchTab('calc');
+  analyze();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 // Botón nativo de instalación PWA (Android/Chrome/Edge)
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -538,7 +936,9 @@ window.addEventListener('appinstalled', () => {
 });
 
 function parse(id) {
-  const s = document.getElementById(id).value.trim().replace(',', '.');
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const s = el.value.trim().replace(',', '.');
   if (!s) return null;
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
@@ -571,17 +971,20 @@ function setAlt(m) {
 function analyze() {
   const ph = parse('ph'), co2 = parse('pco2'), hco3 = parse('hco3');
   const na = parse('na'), k = parse('k'), cl = parse('cl');
-  const lac = parse('lac'), alb = parse('alb'), glu = parse('glu');
-  const po2 = parse('po2'), fio2 = parse('fio2');
+  const be = parse('be'), lac = parse('lac'), alb = parse('alb');
+  const glu = parse('glu'), urea = parse('urea'), osm = parse('osm');
+  const po2 = parse('po2'), fio2 = parse('fio2'), peso = parse('peso');
 
   const errs = [];
   const check = (v, nm, mn, mx) => {
     if (Number.isNaN(v)) errs.push(`${nm} inválido`);
     else if (v !== null && (v < mn || v > mx)) errs.push(`${nm} fuera de rango (${mn}–${mx})`);
   };
-  check(ph, 'pH', 6.5, 7.9); check(co2, 'PCO₂', 5, 180); check(hco3, 'HCO₃⁻', 1, 70);
+  check(ph, 'pH', 6.5, 7.99); check(co2, 'PCO₂', 5, 180); check(hco3, 'HCO₃⁻', 1, 70);
   check(na, 'Na⁺', 90, 200); check(k, 'K⁺', 1, 12); check(cl, 'Cl⁻', 50, 160);
-  check(lac, 'Lactato', 0, 35); check(alb, 'Albúmina', 0.5, 7); check(po2, 'PO₂', 5, 700); check(fio2, 'FiO₂', 21, 100);
+  check(be, 'Base Excess', -35, 35); check(lac, 'Lactato', 0, 35); check(alb, 'Albúmina', 0.5, 7);
+  check(glu, 'Glucosa', 10, 2000); check(urea, 'Urea', 2, 500); check(osm, 'Osm. medida', 180, 500);
+  check(po2, 'PO₂', 5, 700); check(fio2, 'FiO₂', 21, 100); check(peso, 'Peso', 2, 300);
 
   if (ph === null || co2 === null || hco3 === null) {
     errs.push('Completa al menos pH, PCO₂ y HCO₃⁻');
@@ -597,13 +1000,14 @@ function analyze() {
   const ddx = [];
   const tx = [];
   const donts = [];
+  const steps = [];
 
   const phExp = 6.1 + Math.log10(hco3 / (0.03 * co2));
   if (Math.abs(phExp - ph) > 0.12) {
-    alerts.push({ t: 'warn', title: 'Revisar transcripción', body: `pH teórico ~${f(phExp,2)} (medido ${f(ph,2)}).` });
+    alerts.push({ t: 'warn', title: 'Revisar transcripción', body: `pH teórico Henderson-Hasselbalch ~${f(phExp,2)} (medido ${f(ph,2)}).` });
   }
   if (isVen) {
-    alerts.push({ t: 'warn', title: 'Muestra venosa', body: 'No usar PvO₂ para P/F ni hipoxemia. Fórmulas de compensación son orientativas.' });
+    alerts.push({ t: 'warn', title: 'Muestra venosa', body: 'Válida para ácido-básico y electrolitos. No usar PvO₂ para P/F ni hipoxemia; fórmulas de compensación son orientativas.' });
   }
 
   let primary = 'normal', dxTitle = 'Equilibrio ácido-base normal', comp = 'Parámetros en rango habitual.';
@@ -623,15 +1027,33 @@ function analyze() {
     primary = 'comp_mix';
   }
 
+  // Paso 1 & 2 text
+  const phState = ph < phLo ? 'Acidemia (pH < ' + phLo + ')' : ph > phHi ? 'Alcalemia (pH > ' + phHi + ')' : 'pH en rango normal';
+  steps.push({ n: 1, t: 'Cerebro (pH — Inmediato)', b: `${phState}: ${f(ph,2)}. ${ph < 6.85 || ph > 7.95 ? 'RANGO CRÍTICO INCOMPATIBLE CON LA VIDA.' : ph < 7.20 ? 'Alerta máxima (< 7.20).' : ''}` });
+
+  const co2Dir = co2 < co2Lo ? '↓ baja' : co2 > co2Hi ? '↑ alta' : 'normal';
+  let arrowHint = 'Parámetros en equilibrio aparente.';
+  if (primary === 'met_acid' || primary === 'met_alk') arrowHint = 'Flechas en el MISMO sentido (pH y PCO₂) → Trastorno METABÓLICO primario.';
+  else if (primary === 'resp_acid' || primary === 'resp_alk') arrowHint = 'Flechas en sentido CONTRARIO (pH y PCO₂) → Trastorno RESPIRATORIO primario.';
+  else if (primary === 'mix_acid' || primary === 'mix_alk') arrowHint = 'Alteración simultánea de PCO₂ y HCO₃⁻ en sentido aditivo → Trastorno MIXTO franco.';
+  steps.push({ n: 2, t: 'Pulmón (PCO₂ — ~20 min)', b: `PCO₂ ${co2Dir} (${f(co2,1)} mmHg). ${arrowHint}` });
+
+  // Paso 3: Compensación (Winter + Atajo UpToDate + Regla 10-40)
+  const phDec = Math.round((ph - Math.floor(ph)) * 100);
   let winter = null;
   if (primary === 'met_acid' && !isVen) {
     const exp = 1.5 * hco3 + 8;
     winter = [exp - 2, exp + 2];
     calcs.push(`Winter: PaCO₂ esperada = ${f(exp,1)} ± 2 (${f(winter[0],1)}–${f(winter[1],1)} mmHg)`);
+    if (hco3 >= 7 && hco3 <= 22) {
+      calcs.push(`Atajo UpToDate (decimales pH): PaCO₂ esperada ≈ ${phDec} ± 4 (${Math.max(8, phDec - 4)}–${phDec + 4} mmHg)`);
+    } else if (hco3 < 7) {
+      calcs.push('HCO₃⁻ < 7 mmol/L: usar Winter obligatoriamente (compensación respiratoria máxima límite: 8–12 mmHg).');
+    }
     if (co2 > winter[1]) {
       comp = `PaCO₂ (${f(co2,1)}) > esperada → Acidosis respiratoria asociada.`;
       sec.push('acidosis respiratoria');
-      alerts.push({ t: 'crit', title: 'Fallo de compensación ventilatoria', body: 'Riesgo de fatiga muscular respiratoria. Preparar VNI/IOT si agotamiento.' });
+      alerts.push({ t: 'crit', title: 'Fallo de compensación ventilatoria', body: 'PaCO₂ mayor a la esperada por Winter. Riesgo de fatiga muscular respiratoria; valorar VNI o IOT.' });
     } else if (co2 < winter[0]) {
       comp = `PaCO₂ (${f(co2,1)}) < esperada → Alcalosis respiratoria asociada.`;
       sec.push('alcalosis respiratoria');
@@ -640,23 +1062,23 @@ function analyze() {
     }
   } else if (primary === 'met_alk' && !isVen) {
     const exp = 40 + 0.7 * (hco3 - 24);
-    calcs.push(`Compensación alcalosis met.: PaCO₂ esperada = ${f(exp-2,1)}–${f(exp+2,1)} mmHg`);
+    calcs.push(`Compensación alcalosis met.: PaCO₂ esperada = ${f(exp-2,1)}–${f(exp+2,1)} mmHg (atajo pH: ~${phDec} ± 4)`);
     if (co2 < exp - 2) { comp = 'Alcalosis respiratoria asociada.'; sec.push('alcalosis respiratoria'); }
     else if (co2 > exp + 2) { comp = 'Acidosis respiratoria asociada.'; sec.push('acidosis respiratoria'); }
     else comp = 'Compensación respiratoria adecuada.';
   } else if (primary === 'resp_acid' && !isVen) {
     const d = (co2 - 40) / 10;
     const ac = 24 + d * 1, chLo = 24 + d * 3.5, chHi = 24 + d * 4;
-    calcs.push(`Acidosis resp.: HCO₃⁻ aguda ~${f(ac,1)} | crónica ~${f(chLo,1)}–${f(chHi,1)} mmol/L`);
-    if (Math.abs(hco3 - ac) <= 2) comp = 'Compatible con acidosis respiratoria AGUDA.';
-    else if (hco3 >= chLo - 2 && hco3 <= chHi + 2) comp = 'Compatible con acidosis respiratoria CRÓNICA compensada.';
+    calcs.push(`Acidosis resp. (Regla 10-40-1/4): HCO₃⁻ aguda ~${f(ac,1)} | crónica ~${f(chLo,1)}–${f(chHi,1)} mmol/L`);
+    if (Math.abs(hco3 - ac) <= 2) comp = 'Compatible con acidosis respiratoria AGUDA (riñón aún no compensa).';
+    else if (hco3 >= chLo - 2 && hco3 <= chHi + 2) comp = 'Compatible con acidosis respiratoria CRÓNICA compensada (3–5 días).';
     else if (hco3 > ac + 2 && hco3 < chLo - 2) comp = 'Zona intermedia: probable aguda sobre crónica.';
     else if (hco3 > chHi + 2) { comp = 'Alcalosis metabólica asociada.'; sec.push('alcalosis metabólica'); }
     else { comp = 'Acidosis metabólica asociada.'; sec.push('acidosis metabólica'); }
   } else if (primary === 'resp_alk' && !isVen) {
     const d = (40 - co2) / 10;
     const ac = 24 - d * 2, chLo = 24 - d * 5, chHi = 24 - d * 4;
-    calcs.push(`Alcalosis resp.: HCO₃⁻ aguda ~${f(ac,1)} | crónica ~${f(chLo,1)}–${f(chHi,1)} mmol/L`);
+    calcs.push(`Alcalosis resp. (Regla 10-40-2/5): HCO₃⁻ aguda ~${f(ac,1)} | crónica ~${f(chLo,1)}–${f(chHi,1)} mmol/L`);
     if (Math.abs(hco3 - ac) <= 2) comp = 'Compatible con alcalosis respiratoria AGUDA.';
     else if (hco3 >= chLo - 2 && hco3 <= chHi + 2) comp = 'Compatible con alcalosis respiratoria CRÓNICA.';
     else if (hco3 < chLo - 2) { comp = 'Acidosis metabólica asociada.'; sec.push('acidosis metabólica'); }
@@ -670,24 +1092,84 @@ function analyze() {
   } else if (primary === 'comp_mix') {
     comp = 'pH normal con PCO₂ y HCO₃⁻ alterados: trastorno mixto equilibrado o compensación crónica.';
   }
+  steps.push({ n: 3, t: 'Compensación (Riñón / Pulmón)', b: comp });
 
-  let ag = null, agCorr = null, agHigh = false, delta = null;
+  // Paso 4: Clínica + Base Excess
+  let beTxt = '';
+  if (be !== null) {
+    beTxt = be < -3 ? `BE negativo (${f(be,1)} mEq/L): consumo de bases / déficit metabólico.` :
+            be > 3 ? `BE positivo (+${f(be,1)} mEq/L): exceso de bases.` :
+            `BE en rango (${f(be,1)} mEq/L).`;
+    calcs.push(`Base Excess = ${f(be,1)} mEq/L (ref. -3 a +3)`);
+  }
+  steps.push({
+    n: 4,
+    t: 'Raciocínio Clínico y Base Excess',
+    b: (beTxt ? beTxt + ' ' : '') + 'Correlacionar siempre con perfusión, foco infeccioso, función renal e historia clínica.'
+  });
+
+  // Paso 5: Anion Gap + Gap Osmolar
+  let ag = null, agCorr = null, agHigh = false, delta = null, deltaHiddenAlk = false;
   if (na !== null && cl !== null) {
     ag = na - (cl + hco3);
     calcs.push(`Anion Gap = ${f(na,0)} − (${f(cl,0)} + ${f(hco3,1)}) = ${f(ag,1)} mmol/L (ref. 8–12)`);
     if (alb !== null) {
       agCorr = ag + 2.5 * (4 - alb);
-      calcs.push(`AG corregido = ${f(ag,1)} + 2,5 × (4 − ${f(alb,1)}) = ${f(agCorr,1)} mmol/L`);
+      calcs.push(`AG corregido por albúmina = ${f(ag,1)} + 2.5 × (4 − ${f(alb,1)}) = ${f(agCorr,1)} mmol/L`);
     }
     const agUse = agCorr ?? ag;
     agHigh = agUse > 12;
-    if (agHigh && hco3 < 24) {
-      delta = (agUse - 12) / (24 - hco3);
-      const dTxt = delta < 0.4 ? 'hiperclorémica pura' : delta < 1 ? 'AG alto + hiperclorémica' : delta <= 2 ? 'AG alto pura' : 'alcalosis met. o retención CO₂ previa asociada';
-      calcs.push(`Delta Ratio = ${f(delta,2)} (${dTxt})`);
+
+    if (agHigh) {
+      const denom = Math.abs(24 - hco3);
+      if (denom < 0.5) {
+        deltaHiddenAlk = true;
+        calcs.push('Delta Ratio: HCO₃⁻ ≈ 24 con AG elevado → indica Alcalosis metabólica oculta asociada.');
+      } else {
+        delta = (agUse - 12) / denom;
+        const dTxt = delta < 1 ? 'AG elevado + hiperclorémica (AG normal) asociada' :
+                     delta <= 2 ? 'AG elevado pura (sin otro trastorno metabólico)' :
+                     'Alcalosis metabólica oculta o retención crónica de CO₂ asociada';
+        calcs.push(`Delta Ratio = (${f(agUse,1)} − 12) / |24 − ${f(hco3,1)}| = ${f(delta,2)} (${dTxt})`);
+        if (delta > 2) deltaHiddenAlk = true;
+      }
     }
   }
 
+  let osmCalc = null, osmGap = null;
+  if (na !== null && glu !== null && urea !== null) {
+    osmCalc = 2 * na + glu / 18 + urea / 6;
+    calcs.push(`Osmolaridad calculada = 2(${f(na,0)}) + ${f(glu,0)}/18 + ${f(urea,0)}/6 = ${f(osmCalc,1)} mOsm/kg`);
+    if (osm !== null) {
+      osmGap = osm - osmCalc;
+      calcs.push(`Gap Osmolar = ${f(osm,1)} − ${f(osmCalc,1)} = ${f(osmGap,1)} mOsm/kg (normal ≤ 10)`);
+      if (osmGap > 10) {
+        alerts.push({
+          t: 'crit',
+          title: `Gap Osmolar elevado (${f(osmGap,1)} mOsm/kg)`,
+          body: 'Gap Osmolar > 10: FUERTE SOSPECHA DE INTOXICACIÓN (metanol, etilenglicol, alcoholes).'
+        });
+      }
+    }
+  }
+
+  steps.push({
+    n: 5,
+    t: 'Anion Gap y Gap Osmolar',
+    b: ag === null ? 'Faltan Na⁺ y Cl⁻ para calcular Anion Gap.' :
+       `AG = ${f(agCorr ?? ag,1)} mmol/L (${agHigh ? 'ELEVADO > 12 → investigar IRA & CIA / GOLDMARK' : 'Normal 8–12'}).` +
+       (osmGap !== null ? ` Gap Osmolar = ${f(osmGap,1)}.` : '')
+  });
+
+  steps.push({
+    n: 6,
+    t: 'Delta Ratio (Trastornos Ocultos / Triples)',
+    b: !agHigh ? 'No aplica (requiere Anion Gap > 12).' :
+       delta !== null ? `Delta Ratio = ${f(delta,2)} → ${delta < 1 ? 'Acidosis mixta (AG elevado + hiperclorémica).' : delta <= 2 ? 'Acidosis AG elevado pura.' : 'Alcalosis metabólica oculta asociada (> 2).'}` :
+       'AG elevado con HCO₃⁻ ≈ 24 → Alcalosis metabólica oculta asociada.'
+  });
+
+  // Oxigenación & Altitud
   let pf = null;
   const pb = 760 * Math.pow(1 - 2.25577e-5 * altitude, 5.25588);
   const po2Base = Math.max(45, 80 - (altitude / 1000) * 11);
@@ -697,6 +1179,7 @@ function analyze() {
     calcs.push(`P/F = ${f(pf,0)} | Altitud ${altitude} m (PB ${f(pb,0)} mmHg) | Gradiente A-a = ${f(pao2Alv - po2,1)} mmHg`);
   }
 
+  // Título diagnóstico integrado
   const agLabel = ag === null ? '' : (agHigh ? ' (AG elevado)' : ' (AG normal)');
   if (primary === 'met_acid') dxTitle = `Acidosis metabólica${agLabel}` + (sec.length ? ` + ${sec[0]}` : '');
   else if (primary === 'met_alk') dxTitle = 'Alcalosis metabólica' + (sec.length ? ` + ${sec[0]}` : '');
@@ -705,28 +1188,54 @@ function analyze() {
   else if (primary === 'mix_acid') dxTitle = `Acidosis mixta (metabólica${agLabel} + respiratoria)`;
   else if (primary === 'mix_alk') dxTitle = 'Alcalosis mixta (metabólica + respiratoria)';
   else if (primary === 'comp_mix') dxTitle = 'Trastorno mixto o compensación crónica (pH normal)';
-  else if (primary === 'normal' && agHigh) dxTitle = 'pH normal con Anion Gap elevado (trastorno oculto)';
+  else if (primary === 'normal' && agHigh) {
+    dxTitle = deltaHiddenAlk
+      ? 'Trastorno oculto: Acidosis met. AG elevado + Alcalosis metabólica'
+      : 'pH normal con Anion Gap elevado (trastorno oculto)';
+    comp = 'pH y HCO₃⁻ aparentemente normales por enmascaramiento mutuo. El Anion Gap y Delta Ratio revelan el trastorno.';
+  }
 
-  if (ph < 7.20) alerts.push({ t: 'crit', title: `Acidemia grave (pH ${f(ph,2)})`, body: 'Riesgo de inestabilidad hemodinámica y arritmias. M.O.V. + tratar causa + valorar UCI.' });
-  if (ph > 7.55) alerts.push({ t: 'crit', title: `Alcalemia grave (pH ${f(ph,2)})`, body: 'Riesgo de arritmias, convulsiones e hipocalcemia. Monitorizar ECG y K⁺.' });
-  if (k !== null && k >= 6.0) alerts.push({ t: 'crit', title: `Hiperpotasemia grave (K⁺ ${f(k,1)})`, body: 'ECG INMEDIATO → Gluconato Ca 10% 10 mL IV lento → Insulina 10 UI + SG → Salbutamol NBZ.' });
-  else if (k !== null && k > 5.0) alerts.push({ t: 'warn', title: `K⁺ elevado (${f(k,1)})`, body: 'Hacer ECG, revisar función renal y descartar hemólisis.' });
-  if (k !== null && k < 3.3) alerts.push({ t: 'crit', title: `Hipopotasemia (K⁺ ${f(k,1)})`, body: 'Reponer KCl IV antes de iniciar insulina (riesgo de arritmia mortal).' });
-  if (lac !== null && lac >= 4.0) alerts.push({ t: 'crit', title: `Hiperlactatemia grave (${f(lac,1)} mmol/L)`, body: 'Evaluar choque/sepsis/isquemia. Restaurar perfusión y repetir lactato en 2–4 h.' });
-  if (!isVen && co2 >= 60 && ph < 7.30) alerts.push({ t: 'crit', title: `Hipercapnia grave (PaCO₂ ${f(co2,1)})`, body: 'Evaluar Glasgow y esfuerzo respiratorio. Valorar VNI (BiPAP) o IOT.' });
+  if (deltaHiddenAlk && primary === 'met_acid') {
+    dxTitle += ' + alcalosis metabólica oculta';
+  }
+
+  // Alertas clínicas
+  if (ph < 6.85 || ph > 7.95) {
+    alerts.push({ t: 'crit', title: `RIESGO INMINENTE DE MUERTE CELULAR (pH ${f(ph,2)})`, body: 'pH extremo (< 6.85 o > 7.95) provoca desnaturalización proteica. Resolver causa de base de inmediato.' });
+  } else if (ph < 7.20) {
+    alerts.push({ t: 'crit', title: `Acidemia grave (pH ${f(ph,2)})`, body: 'Reduce contractilidad cardíaca y disminuye respuesta a drogas vasoactivas (noradrenalina). M.O.V. + tratar causa + valorar UCI.' });
+  }
+  if (ph > 7.55) {
+    alerts.push({ t: 'crit', title: `Alcalemia grave (pH ${f(ph,2)})`, body: 'Reduce drive ventilatorio, dificulta extubación, baja el Ca²⁺ iónico (Chvostek/Trousseau) y empeora hipopotasemia.' });
+  }
+  if (k !== null && k >= 6.0) {
+    alerts.push({ t: 'crit', title: `Hiperpotasemia grave (K⁺ ${f(k,1)})`, body: 'ECG INMEDIATO → Gluconato Ca 10% 10 mL IV lento → Insulina 10 UI + SG → Salbutamol NBZ. Descartar hemólisis si K⁺ > 8 sin clínica.' });
+  } else if (k !== null && k > 5.0) {
+    alerts.push({ t: 'warn', title: `K⁺ elevado (${f(k,1)})`, body: 'Hacer ECG, revisar función renal y descartar hemólisis en la toma.' });
+  }
+  if (k !== null && k < 3.3) {
+    alerts.push({ t: 'crit', title: `Hipopotasemia (K⁺ ${f(k,1)})`, body: 'Reponer KCl IV antes de iniciar insulina (riesgo de arritmia mortal).' });
+  }
+  if (lac !== null && lac >= 4.0) {
+    alerts.push({ t: 'crit', title: `Hiperlactatemia grave (${f(lac,1)} mmol/L)`, body: 'Acidosis láctica (Tipo A choque/sepsis/isquemia o Tipo B fármacos). Restaurar perfusión y repetir lactato en 2–4 h.' });
+  }
+  if (!isVen && co2 >= 60 && ph < 7.30) {
+    alerts.push({ t: 'crit', title: `Hipercapnia grave (PaCO₂ ${f(co2,1)})`, body: 'Evaluar Glasgow y esfuerzo respiratorio. Valorar VNI (BiPAP) o IOT; en VM aumentar Volumen Minuto.' });
+  }
   if (!isVen && po2 !== null && po2 < (altitude >= 1500 ? po2Base - 10 : 60)) {
     alerts.push({ t: 'warn', title: `Hipoxemia (PaO₂ ${f(po2,1)} mmHg)`, body: `Titular O₂ (objetivo 94–98% general; 88–92% si EPOC). Altitud: ${altitude} m.` });
   }
 
-  const isMetAcid = primary === 'met_acid' || primary === 'mix_acid' || sec.includes('acidosis metabólica');
+  // Conducta terapéutica
+  const isMetAcid = primary === 'met_acid' || primary === 'mix_acid' || sec.includes('acidosis metabólica') || (primary === 'normal' && agHigh);
   const isRespAcid = primary === 'resp_acid' || primary === 'mix_acid' || sec.includes('acidosis respiratoria');
-  const isMetAlk = primary === 'met_alk' || primary === 'mix_alk';
+  const isMetAlk = primary === 'met_alk' || primary === 'mix_alk' || deltaHiddenAlk;
   const isRespAlk = primary === 'resp_alk' || primary === 'mix_alk';
 
-  tx.push('<strong>M.O.V. + ABCDE:</strong> Monitor ECG/PA/SatO₂, acceso venoso, glucemia capilar y relleno capilar.');
+  tx.push('<strong>M.O.V. + ABCDE:</strong> Monitor ECG/PA/SatO₂, acceso venoso calibroso, glucemia capilar y relleno capilar.');
 
   if (lac !== null && lac >= 2.0) {
-    tx.push('<strong>Hipoperfusión / Sepsis:</strong> Ringer Lactato guiado por respuesta (evitar sobrecarga); antibiótico IV en la 1.ª h si foco infeccioso; Noradrenalina si PAM &lt; 65 mmHg.');
+    tx.push('<strong>Hipoperfusión / Sepsis:</strong> Cristaloides guiados por respuesta (evitar sobrecarga); antibiótico IV en la 1.ª h si foco infeccioso; Noradrenalina si PAM &lt; 65 mmHg.');
     donts.push('NO administrar bicarbonato IV de rutina por lactato elevado.');
   }
   if (glu !== null && glu >= 200 && isMetAcid) {
@@ -737,29 +1246,39 @@ function analyze() {
     tx.push('<strong>Hiperpotasemia (3 pasos):</strong> 1) Gluconato Ca 10% 10 mL IV en 3–5 min (si ECG alterado); 2) Insulina 10 UI + 25–50 g glucosa IV + Salbutamol 10–20 mg NBZ; 3) Furosemida 40 mg IV / diálisis si refractaria.');
   }
   if (isRespAcid) {
-    tx.push('<strong>Ventilación / O₂:</strong> O₂ titulado (<strong>88–92%</strong> si EPOC). Broncodilatadores si broncoespasmo; Naloxona 0,4 mg IV si sospecha opioides. <strong>VNI (BiPAP)</strong> si EPOC/EAP consciente; <strong>IOT</strong> si fatiga o Glasgow ≤ 8.');
+    tx.push('<strong>Ventilación / O₂:</strong> O₂ titulado (<strong>88–92%</strong> si EPOC). Broncodilatadores si broncoespasmo; Naloxona 0,4 mg IV si opioides. <strong>VNI (BiPAP)</strong> si EPOC/EAP consciente; <strong>IOT</strong> si fatiga o Glasgow ≤ 8. En VM: <strong>↑ Volumen Minuto</strong>.');
     donts.push('NO dar O₂ al 100% indiscriminado en retenedor crónico de CO₂.');
   }
   if (isMetAlk) {
-    tx.push('<strong>Alcalosis metabólica:</strong> SF 0,9% + KCl si depleción de volumen (vómitos/diuréticos). Suspender diuréticos si posible.');
+    tx.push('<strong>Alcalosis metabólica:</strong> SF 0,9% + KCl si depleción de volumen (vómitos/SNG/diuréticos). Suspender diuréticos si posible.');
   }
   if (isRespAlk) {
-    tx.push('<strong>Alcalosis respiratoria:</strong> Descartar hipoxemia, TEP, sepsis o salicilatos antes de atribuir a ansiedad.');
+    tx.push('<strong>Alcalosis respiratoria:</strong> Descartar hipoxemia, TEP, sepsis, neurológico o salicilatos antes de atribuir a ansiedad. Si crisis de ansiedad con Chvostek/Trousseau: calmar entorno.');
+    donts.push('NO reponer calcio IV en alcalosis respiratoria por ansiedad.');
   }
   if (isMetAcid) {
-    tx.push('<strong>Bicarbonato IV:</strong> Solo considerar si <strong>pH ≤ 7,15–7,20 + LRA moderada-grave</strong>, pérdidas masivas GI o intoxicación (tricíclicos/salicilatos).');
+    let bicDose = 'Dosis práctica: <strong>50–100 mL</strong> (o 1 mEq/kg) de NaHCO₃ 8.4% EV.';
+    if (peso !== null) {
+      const meta = hco3 < 15 ? 15 : 20;
+      const calcBic = Math.max(0, (meta - hco3) * 0.5 * peso);
+      bicDose = `Dosis calculada (meta HCO₃⁻ ${meta}): <strong>${f(calcBic,0)} mEq (mL al 8.4%)</strong> | Práctica: ${f(peso,0)} mL (1 mEq/kg) o 50–100 mL EV.`;
+      calcs.push(`Bicarbonato IV (libro): (${meta} − ${f(hco3,1)}) × 0.5 × ${f(peso,0)} kg = ${f(calcBic,0)} mEq`);
+    }
+    tx.push(`<strong>Bicarbonato IV (8.4%):</strong> Indicar solo si <strong>pH &lt; 7.1</strong> (alerta &lt; 7.2), pérdida real de HCO₃⁻ (diarrea/ATR/fístula) o hiperpotasemia asociada. ${bicDose} Acceso calibroso (diluir 1:1 en SG 5% si necesario).`);
+    donts.push('NUNCA infundir Bicarbonato IV y Gluconato de Calcio en la misma vía (precipita).');
   }
   tx.push('<strong>Reevaluar:</strong> Gasometría en 30–60 min (si cambio ventilatorio) o 2–4 h (si reanimación metabólica).');
 
-  if (isMetAcid && agHigh) ddx.push('<strong>AG elevado (GOLDMARK):</strong> Lactato (choque/sepsis/isquemia), Cetoacidosis (CAD/alcohol), Uremia (LRA/ERC), Tóxicos (salicilatos, metanol, etilenglicol).');
-  if (isMetAcid && !agHigh && ag !== null) ddx.push('<strong>AG normal (hiperclorémica):</strong> Diarrea, fístulas GI, exceso de SF 0,9%, acidosis tubular renal.');
+  // DDx
+  if (isMetAcid && agHigh) ddx.push('<strong>AG elevado (IRA &amp; CIA / GOLDMARK):</strong> <strong>I</strong>RA (uremia), <strong>C</strong>etoacidosis (CAD, alcohólica, ayuno), <strong>I</strong>ntoxicaciones (AAS, metanol, etilenglicol, ác. piroglutámico), <strong>A</strong>cidosis láctica (Tipo A choque / Tipo B no choque).');
+  if (isMetAcid && !agHigh && ag !== null) ddx.push('<strong>AG normal (hiperclorémica):</strong> Pérdida GI (diarrea, fístulas pancreáticas), exceso de SF 0.9%, ATR tipo 1 y 2 (hipoK⁺), ATR tipo 4 (hiperK⁺), fármacos (espironolactona, IECA/BRA, AINEs).');
   if (isMetAcid && ag === null) ddx.push('Falta Na⁺/Cl⁻ para calcular Anion Gap (pedir ionograma + lactato).');
   if (isRespAcid) ddx.push('<strong>Hipoventilación:</strong> Fatiga respiratoria, EPOC/asma grave, opioides/sedantes, obstrucción aérea, neuromuscular.');
   if (isMetAlk) ddx.push('<strong>Alcalosis metabólica:</strong> Vómitos/SNG, diuréticos, hipopotasemia, hiperaldosteronismo.');
-  if (isRespAlk) ddx.push('<strong>Hiperventilación:</strong> Hipoxemia, TEP, sepsis precoz, salicilatos, dolor/ansiedad (exclusión).');
+  if (isRespAlk) ddx.push('<strong>Hiperventilación:</strong> Hipoxemia, TEP, sepsis precoz, salicilatos, enfermedades neurológicas, altitud, ajuste erróneo de VM, ansiedad (exclusión).');
   if (!ddx.length) ddx.push('Gasometría normal no descarta TEP, SCA, sepsis inicial ni intoxicación temprana.');
 
-  const sev = alerts.some(a => a.t === 'crit') ? 'sev-crit' : (alerts.length || primary !== 'normal' ? 'sev-warn' : 'sev-ok');
+  const sev = alerts.some(a => a.t === 'crit') ? 'sev-crit' : (alerts.length || primary !== 'normal' || agHigh ? 'sev-warn' : 'sev-ok');
   const banner = document.getElementById('dxBanner');
   banner.className = `dx-banner ${sev}`;
   document.getElementById('dxMain').textContent = dxTitle;
@@ -774,11 +1293,13 @@ function analyze() {
     { l: isVen ? 'PvCO₂' : 'PaCO₂', v: f(co2,1), tag: winter ? `Win ${f(winter[0],0)}–${f(winter[1],0)}` : 'mmHg', c: 't-info' },
     { l: 'HCO₃⁻', v: f(hco3,1), tag: hco3 < 22 ? 'Bajo' : hco3 > 26 ? 'Alto' : 'Normal', c: hco3 < 22 || hco3 > 26 ? 't-warn' : 't-ok' }
   ];
+  if (be !== null) kpis.push({ l: 'Base Excess', v: (be > 0 ? '+' : '') + f(be,1), tag: be < -3 ? 'Déficit' : be > 3 ? 'Exceso' : 'Normal', c: be < -3 || be > 3 ? 't-warn' : 't-ok' });
   if (ag !== null) {
     const val = agCorr !== null ? `${f(agCorr,1)}*` : f(ag,1);
     kpis.push({ l: agCorr !== null ? 'AG Corr.' : 'Anion Gap', v: val, tag: agHigh ? 'Elevado' : 'Normal', c: agHigh ? 't-warn' : 't-ok' });
   }
-  if (delta !== null) kpis.push({ l: 'Delta Ratio', v: f(delta,2), tag: delta < 1 ? 'Mixta HCl' : delta > 2 ? '+Alc/Crón' : 'AG pura', c: 't-info' });
+  if (delta !== null) kpis.push({ l: 'Delta Ratio', v: f(delta,2), tag: delta < 1 ? 'Mixta HCl' : delta > 2 ? '+Alc/Crón' : 'AG pura', c: delta > 2 ? 't-warn' : 't-info' });
+  if (osmGap !== null) kpis.push({ l: 'Gap Osmolar', v: f(osmGap,1), tag: osmGap > 10 ? 'Tóxico >10' : 'Normal', c: osmGap > 10 ? 't-crit' : 't-ok' });
   if (lac !== null) kpis.push({ l: 'Lactato', v: f(lac,1), tag: lac >= 4 ? 'Crítico' : lac >= 2 ? 'Alto' : 'Normal', c: lac >= 4 ? 't-crit' : lac >= 2 ? 't-warn' : 't-ok' });
   if (k !== null) kpis.push({ l: 'K⁺', v: f(k,1), tag: k >= 6 || k < 3 ? 'Crítico' : (k > 5 || k < 3.5 ? 'Alterado' : 'Normal'), c: k >= 6 || k < 3 ? 't-crit' : (k > 5 || k < 3.5 ? 't-warn' : 't-ok') });
   if (pf !== null) kpis.push({ l: 'PaO₂/FiO₂', v: f(pf,0), tag: pf < 200 ? 'Grave' : pf < 300 ? 'Moderada' : 'OK', c: pf < 200 ? 't-crit' : pf < 300 ? 't-warn' : 't-ok' });
@@ -790,12 +1311,20 @@ function analyze() {
   document.getElementById('txBox').innerHTML =
     `<ul class="tx-list">${tx.map(i => `<li>${i}</li>`).join('')}</ul>` +
     (donts.length ? `<div class="dont">EVITAR: ${donts.join(' · ')}</div>` : '');
+
+  document.getElementById('stepsBox').innerHTML = steps.map(s =>
+    `<div class="step-item"><div class="step-num">${s.n}</div><div class="step-body"><strong>${s.t}</strong><span>${s.b}</span></div></div>`
+  ).join('');
+
   document.getElementById('ddxBox').innerHTML = ddx.map(i => `<li>${i}</li>`).join('');
   document.getElementById('calcBox').innerHTML = calcs.length ? calcs.map(i => `<li>${i}</li>`).join('') : '<li>Sin cálculos adicionales.</li>';
 
   lastSummary = [
     `GASOMETRÍA (${sample.toUpperCase()} · ${altitude}m): pH ${f(ph,2)} | PCO2 ${f(co2,1)} | HCO3 ${f(hco3,1)}` +
+    (be !== null ? ` | BE ${f(be,1)}` : '') +
     (ag !== null ? ` | AG ${f(agCorr ?? ag,1)}${agCorr ? ' (corr)' : ''}` : '') +
+    (delta !== null ? ` | DR ${f(delta,2)}` : '') +
+    (osmGap !== null ? ` | GapOsm ${f(osmGap,1)}` : '') +
     (lac !== null ? ` | Lac ${f(lac,1)}` : '') +
     (k !== null ? ` | K ${f(k,1)}` : '') +
     (pf !== null ? ` | P/F ${f(pf,0)}` : ''),
@@ -812,26 +1341,19 @@ function copySummary() {
 }
 
 function loadExample() {
-  setSample('arterial'); setAlt(0);
-  document.getElementById('ph').value = '7.17';
-  document.getElementById('pco2').value = '34';
-  document.getElementById('hco3').value = '12';
-  document.getElementById('na').value = '140';
-  document.getElementById('k').value = '5.4';
-  document.getElementById('cl').value = '106';
-  document.getElementById('lac').value = '4.4';
-  document.getElementById('po2').value = '62';
-  document.getElementById('fio2').value = '21';
-  document.getElementById('alb').value = '';
-  document.getElementById('glu').value = '';
-  analyze();
+  loadCase(3);
 }
 
-function resetAll() {
-  ['ph','pco2','hco3','na','k','cl','lac','alb','glu','po2','fio2'].forEach(id => document.getElementById(id).value = '');
+function resetAll(skipScroll = false) {
+  ['ph','pco2','hco3','na','k','cl','be','lac','alb','glu','urea','osm','po2','fio2','peso'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
   document.getElementById('results').style.display = 'none';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+renderCases();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
